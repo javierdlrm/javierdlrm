@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="canonical" href="{{ site.base_url }}{{ url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/index.xml">
+  <link rel="icon" href="{{ site.avatar }}">
+  <link rel="stylesheet" href="{{ asset('/css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      {% if site.avatar %}<img src="{{ site.avatar }}" alt="" width="40" height="40">{% endif %}
+      <span>{{ site.title }}</span>
+    </a>
+    <nav>
+      {% for item in site.menu %}
+      <a href="{{ item.url }}"{% if url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main>
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <span>© {{ now.year }} {{ site.author }}</span>
+    <span class="links">
+      {% for item in site.social %}<a href="{{ item.url }}" rel="me">{{ item.name }}</a>{% endfor %}
+      <a href="/index.xml">RSS</a>
+    </span>
+  </footer>
+  {% if dev %}
+  <script>
+    // dev-only live reload: polls the build stamp written by `build.py serve`
+    (() => { let v; setInterval(async () => {
+      try { const t = await (await fetch('/__reload', { cache: 'no-store' })).text();
+            if (v && t !== v) location.reload(); v = t; } catch {}
+    }, 800); })();
+  </script>
+  {% endif %}
+</body>
+</html>

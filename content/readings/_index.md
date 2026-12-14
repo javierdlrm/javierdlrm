@@ -1,6 +1,5 @@
 ---
 title: "📚 Readings"
-header: "" # Optional
 draft: false
 ---
 

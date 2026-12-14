@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title }}</title>
+    <link>{{ site.base_url }}/</link>
+    <description>{{ site.description }}</description>
+    <language>{{ site.language }}</language>
+    <atom:link href="{{ site.base_url }}/index.xml" rel="self" type="application/rss+xml"/>
+    {% for p in feed_pages %}
+    <item>
+      <title>{{ p.title }}</title>
+      <link>{{ p.permalink }}</link>
+      <guid>{{ p.permalink }}</guid>
+      {% if p.date %}<pubDate>{{ p.date | rfc822 }}</pubDate>{% endif %}
+      <description>{{ p.content | forceescape }}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>
