@@ -31,7 +31,7 @@
 {% macro tag_list(terms) %}
 {% if terms %}
 <ul class="tags">
-  {% for t in terms %}<li><a href="{{ t.url }}">#{{ t.name }}</a></li>{% endfor %}
+  {% for t in terms %}<li><a href="{{ t.url }}">{{ t.name }}</a></li>{% endfor %}
 </ul>
 {% endif %}
 {% endmacro %}

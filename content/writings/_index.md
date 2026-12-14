@@ -1,4 +1,4 @@
 ---
-title: "✍ Writings"
+title: "Writings"
 draft: false
 ---

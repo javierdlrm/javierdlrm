@@ -6,6 +6,7 @@
   <title>{% block title %}{{ site.title }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
   <meta name="author" content="{{ site.author }}">
+  <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{ site.base_url }}{{ url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/index.xml">
   <link rel="icon" href="{{ site.avatar }}">
@@ -15,7 +16,7 @@
 <body>
   <header class="site-header">
     <a class="brand" href="/">
-      {% if site.avatar %}<img src="{{ site.avatar }}" alt="" width="40" height="40">{% endif %}
+      {% if site.avatar and url != "/" %}<img src="{{ site.avatar }}" alt="" width="32" height="32">{% endif %}
       <span>{{ site.title }}</span>
     </a>
     <nav>
