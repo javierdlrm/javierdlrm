@@ -1,6 +1,5 @@
 ---
 title: "🤖 Projects"
-header: "" # Optional
 draft: true
 ---
 

@@ -1,0 +1,22 @@
+# Site-wide settings, available in every template as `site`.
+title: Javierdlrm
+author: Javier de la Rúa Martínez
+base_url: https://javierdlrm.site
+language: en
+description: Javier de la Rúa Martínez — research on ML systems, feature stores and data management for AI.
+avatar: /img/avatar.jpg
+
+summary_words: 30   # length of auto-generated summaries in lists
+home_recent: 5      # number of latest entries listed on the homepage
+
+menu:
+  - { name: Research, url: /research/ }
+  - { name: Writings, url: /writings/ }
+  - { name: Readings, url: /readings/ }
+  - { name: Activities, url: /activities/ }
+  - { name: Tags, url: /tags/ }
+
+social:
+  - { name: GitHub, url: "https://github.com/javierdlrm" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/javierdlrm/" }
+  - { name: Twitter, url: "https://twitter.com/javierdlrm" }

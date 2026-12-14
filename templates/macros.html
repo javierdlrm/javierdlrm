@@ -1,0 +1,37 @@
+{# Reusable fragments. Import with: {% from "macros.html" import page_list, page_meta %} #}
+
+{% macro page_list(pages, show_section=false, show_summary=true) %}
+<ul class="entries">
+  {% for p in pages %}
+  <li>
+    <time datetime="{{ p.date.isoformat() if p.date }}">{{ p.date | datefmt("short") }}</time>
+    <div>
+      <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
+      {% if p.date and p.date > now %}<span class="badge">Upcoming</span>{% endif %}
+      {% if show_section and p.section %}<span class="entry-section">{{ p.section.name }}</span>{% endif %}
+      {% if show_summary %}<p class="entry-summary">{{ p.description or p.summary }}</p>{% endif %}
+    </div>
+  </li>
+  {% else %}
+  <li class="empty">Nothing here yet.</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro page_meta(page) %}
+<p class="meta">
+  {% if page.date %}<time datetime="{{ page.date.isoformat() }}">{{ page.date | datefmt }}</time>{% endif %}
+  {% if page.date and page.date > now %}<span class="badge">Upcoming</span>{% endif %}
+  {% for c in page.categories %}<span class="sep">·</span><a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
+  {% if page.download_link %}<span class="sep">·</span><a href="{{ page.download_link }}">Download</a>{% endif %}
+  {% if page.goodreads_link %}<span class="sep">·</span><a href="{{ page.goodreads_link }}">Goodreads</a>{% endif %}
+</p>
+{% endmacro %}
+
+{% macro tag_list(terms) %}
+{% if terms %}
+<ul class="tags">
+  {% for t in terms %}<li><a href="{{ t.url }}">#{{ t.name }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}

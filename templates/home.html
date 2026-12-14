@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_list %}
+{% block main %}
+<section class="intro">
+  {% if site.avatar %}<img class="portrait" src="{{ site.avatar }}" alt="{{ site.author }}" width="112" height="112">{% endif %}
+  <h1>{{ page.title }}</h1>
+  <div class="prose">{{ page.content }}</div>
+</section>
+
+{% if recent %}
+<section>
+  <h2 class="label">Latest</h2>
+  {{ page_list(recent, show_section=true, show_summary=false) }}
+</section>
+{% endif %}
+{% endblock %}

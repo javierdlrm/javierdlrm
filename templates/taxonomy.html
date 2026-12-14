@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ taxonomy.title }} · {{ site.title }}{% endblock %}
+{% block main %}
+<header class="page-header">
+  <h1>{{ taxonomy.title }}</h1>
+  {% if taxonomy.content %}<div class="prose lead">{{ taxonomy.content }}</div>{% endif %}
+</header>
+<ul class="tags cloud">
+  {% for term in taxonomy.terms %}
+  <li><a href="{{ term.url }}">{{ term.name }} <span class="count">{{ term.pages | length }}</span></a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

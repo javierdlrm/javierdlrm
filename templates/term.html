@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_list %}
+{% block title %}{{ term.title }} · {{ site.title }}{% endblock %}
+{% block main %}
+<header class="page-header">
+  <a class="kicker" href="{{ taxonomy.url }}">{{ taxonomy.name }}</a>
+  <h1>{{ term.title }}</h1>
+  {% if term.content %}<div class="prose lead">{{ term.content }}</div>{% endif %}
+</header>
+{{ page_list(term.pages, show_section=true) }}
+{% endblock %}
