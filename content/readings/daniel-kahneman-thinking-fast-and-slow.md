@@ -1,6 +1,7 @@
 ---
 title: Thinking Fast and Slow
 date: 2023-05-10 00:00:00
+cover: /img/books/thinking-fast-and-slow.jpg
 goodreads_link: "https://www.goodreads.com/book/show/11468377-thinking-fast-and-slow?from_search=true&from_srp=true&qid=EfbIz02Lmi&rank=1"
 tags:
     - mind

@@ -13,5 +13,5 @@
   {% endif %}
   {% if section.content %}<div class="prose lead">{{ section.content }}</div>{% endif %}
 </header>
-{% if section.pages or not section.content %}{{ page_list(section.pages) }}{% endif %}
+{% if section.pages or not section.content %}{{ page_list(section.pages, show_covers=true) }}{% endif %}
 {% endblock %}

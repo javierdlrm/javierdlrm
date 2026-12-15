@@ -1,10 +1,16 @@
 {# Reusable fragments. Import with: {% from "macros.html" import page_list, page_meta %} #}
 
-{% macro page_list(pages, show_section=false, show_summary=true) %}
+{# show_covers: books (category `book`) show their cover on the left instead of the date #}
+{% macro page_list(pages, show_section=false, show_summary=true, show_covers=false) %}
 <ul class="entries">
   {% for p in pages %}
-  <li>
+  {% set is_book = show_covers and "book" in p.categories | map(attribute="name") %}
+  <li{% if is_book %} class="book"{% endif %}>
+    {% if is_book %}
+    <a class="cover" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.cover %}<img src="{{ asset(p.cover) }}" alt="" width="72">{% endif %}</a>
+    {% else %}
     <time datetime="{{ p.date.isoformat() if p.date }}">{{ p.date | datefmt("short") }}</time>
+    {% endif %}
     <div>
       <a class="entry-title" href="{{ p.url }}">{{ p.title }}</a>
       {% if p.date and p.date > now %}<span class="badge">Upcoming</span>{% endif %}

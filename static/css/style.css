@@ -198,7 +198,21 @@ a.kicker:hover { color: var(--accent); }
 
 @media (max-width: 34rem) {
   .entries li { grid-template-columns: 1fr; gap: .1rem; }
+  .entries li.book { grid-template-columns: 72px 1fr; gap: 1rem; }
 }
+
+/* Book cover in place of the date; a plain block when there is no image */
+.cover {
+  align-self: start;
+  width: 72px;
+  margin: .3rem 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+}
+.cover:empty { height: 108px; }
+.cover img { display: block; width: 100%; }
 
 /* ------------------------------------------------------------------ tags */
 

@@ -1,6 +1,7 @@
 ---
 title: This is Karate
 date: 2021-06-10 08:00:00
+cover: /img/books/this-is-karate.jpg
 goodreads_link: "https://www.goodreads.com/book/show/1789422.This_Is_Karate?from_search=true&from_srp=true&qid=aIJtQXsWxY&rank=1"
 tags:
     - karate

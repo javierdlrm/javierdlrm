@@ -79,7 +79,7 @@ Keep the output lean. Resize images before committing them (the avatar is 320 px
 ## Templates
 
 - `base.html`: page shell (head, header/nav from `site.menu`, theme button, footer from `site.social`, dev-only live-reload script). Blocks: `title`, `description`, `head`, `main`.
-- `macros.html`: `page_list(pages, show_section, show_summary)`, `page_meta(page)`, `tag_list(terms)`.
+- `macros.html`: `page_list(pages, show_section, show_summary, show_covers)`, `page_meta(page)`, `tag_list(terms)`.
 - `home.html`, `section.html`, `page.html`, `taxonomy.html`, `term.html`, `404.html`, `feed.xml` (RSS at `/index.xml`), `sitemap.xml`.
 - To give a section its own look, create `templates/section/<name>.html` or `templates/page/<name>.html`. They are picked up automatically. For a single page, set `template: something.html` in its front matter.
 
@@ -96,7 +96,7 @@ Filters: `datefmt` (`"long"` → "June 9, 2024", `"short"` → "Jun 2024", or an
 ## Design
 
 - All styling is in `static/css/style.css`. Design tokens are CSS custom properties at the top. Three themes: light, dark, sepia. The site follows `prefers-color-scheme` until the visitor uses the header button, which sets `data-theme` on `<html>` and saves it in `localStorage`. Light and dark values sit together in `light-dark()`; sepia overrides the same tokens. Use tokens, never hard-coded colours, so every theme works.
-- Classes in use: `.site-header`, `.theme-toggle`, `.site-footer`, `.page-header`, `.kicker`, `.label`, `.meta`, `.badge`, `.entries` (list rows), `.tags`, `.prose` (wraps rendered Markdown).
+- Classes in use: `.site-header`, `.theme-toggle`, `.site-footer`, `.page-header`, `.kicker`, `.label`, `.meta`, `.badge`, `.entries` (list rows), `.cover` (book thumbnail in a list row), `.tags`, `.prose` (wraps rendered Markdown).
 - Keep it dependency-free: no CSS frameworks or JS libraries unless the user asks. A system font stack is used. If you add web fonts, self-host them in `static/fonts/`.
 
 ## Front matter by section
@@ -173,11 +173,14 @@ draft: true            # start as draft; flip to false to publish
 
 ### Readings (`content/readings/`)
 
+On the Readings page, entries in the `book` category show their cover instead of the date (a blank cover if `cover` is missing). Other entries keep the date. Covers go in `static/img/books/`, about 180 px wide.
+
 ```yaml
 ---
 title: Thinking, Fast and Slow
 date: 2021-06-10 08:00:00
 goodreads_link: "https://www.goodreads.com/book/show/..."   # shows a "Goodreads" link
+cover: /img/books/thinking-fast-and-slow.jpg   # thumbnail in the Readings list
 tags: [psychology]
 categories: [book]
 draft: false
