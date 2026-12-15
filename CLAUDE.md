@@ -55,7 +55,7 @@ public/            # build output (gitignored)
 
 To publish a file (an image or a PDF), put it in `static/`. The repo holds only what the site needs. Source files that aren't published (the original high-res photo, the CV PDF) were removed. Recover them from git history if needed: `git show 7893582:assets/pdf/cv-english.pdf > cv.pdf`.
 
-Keep the output lean. Resize images before committing them (the avatar is 320 px) and compress PNGs losslessly. There is no JavaScript on the site apart from the dev-only reload script.
+Keep the output lean. Resize images before committing them (the avatar is 320 px) and compress PNGs losslessly. The only JavaScript on the site is the inline theme switch in `base.html` (plus the dev-only reload script).
 
 ## Content model (how files map to URLs)
 
@@ -78,7 +78,7 @@ Keep the output lean. Resize images before committing them (the avatar is 320 px
 
 ## Templates
 
-- `base.html`: page shell (head, header/nav from `site.menu`, footer from `site.social`, dev-only live-reload script). Blocks: `title`, `description`, `head`, `main`.
+- `base.html`: page shell (head, header/nav from `site.menu`, theme button, footer from `site.social`, dev-only live-reload script). Blocks: `title`, `description`, `head`, `main`.
 - `macros.html`: `page_list(pages, show_section, show_summary)`, `page_meta(page)`, `tag_list(terms)`.
 - `home.html`, `section.html`, `page.html`, `taxonomy.html`, `term.html`, `404.html`, `feed.xml` (RSS at `/index.xml`), `sitemap.xml`.
 - To give a section its own look, create `templates/section/<name>.html` or `templates/page/<name>.html`. They are picked up automatically. For a single page, set `template: something.html` in its front matter.
@@ -95,8 +95,8 @@ Filters: `datefmt` (`"long"` → "June 9, 2024", `"short"` → "Jun 2024", or an
 
 ## Design
 
-- All styling is in `static/css/style.css`. Design tokens are CSS custom properties at the top. Dark mode follows `prefers-color-scheme`.
-- Classes in use: `.site-header`, `.site-footer`, `.page-header`, `.kicker`, `.label`, `.meta`, `.badge`, `.entries` (list rows), `.tags`, `.prose` (wraps rendered Markdown).
+- All styling is in `static/css/style.css`. Design tokens are CSS custom properties at the top. Three themes: light, dark, sepia. The site follows `prefers-color-scheme` until the visitor uses the header button, which sets `data-theme` on `<html>` and saves it in `localStorage`. Light and dark values sit together in `light-dark()`; sepia overrides the same tokens. Use tokens, never hard-coded colours, so every theme works.
+- Classes in use: `.site-header`, `.theme-toggle`, `.site-footer`, `.page-header`, `.kicker`, `.label`, `.meta`, `.badge`, `.entries` (list rows), `.tags`, `.prose` (wraps rendered Markdown).
 - Keep it dependency-free: no CSS frameworks or JS libraries unless the user asks. A system font stack is used. If you add web fonts, self-host them in `static/fonts/`.
 
 ## Front matter by section

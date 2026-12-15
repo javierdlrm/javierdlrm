@@ -1,14 +1,16 @@
 /* Single stylesheet for the whole site. Design tokens first, then layout, then components. */
 
 :root {
-  --bg: #fbfbfa;
-  --fg: #1c1d20;
-  --text: #2e3035;
-  --muted: #6e7076;
-  --faint: #9a9ca2;
-  --line: #e8e8e5;
-  --accent: #0b6e4f;
-  --surface: #f2f2ef;
+  /* light-dark() follows color-scheme: the system by default, or the theme button */
+  color-scheme: light dark;
+  --bg: light-dark(#fbfbfa, #111214);
+  --fg: light-dark(#1c1d20, #ececee);
+  --text: light-dark(#2e3035, #cfd0d4);
+  --muted: light-dark(#6e7076, #96979e);
+  --faint: light-dark(#9a9ca2, #6c6d74);
+  --line: light-dark(#e8e8e5, #26272b);
+  --accent: light-dark(#0b6e4f, #5cc8a1);
+  --surface: light-dark(#f2f2ef, #1a1b1e);
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 42rem;
@@ -16,17 +18,18 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111214;
-    --fg: #ececee;
-    --text: #cfd0d4;
-    --muted: #96979e;
-    --faint: #6c6d74;
-    --line: #26272b;
-    --accent: #5cc8a1;
-    --surface: #1a1b1e;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f5ecd9;
+  --fg: #3a2d1f;
+  --text: #4a3c2c;
+  --muted: #77654d;
+  --faint: #9c8a6f;
+  --line: #e2d5bb;
+  --accent: #8a4b1f;
+  --surface: #ecdfc6;
 }
 
 /* ------------------------------------------------------------------ base */
@@ -65,15 +68,15 @@ p, li { text-wrap: pretty; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem 2rem;
+  gap: .75rem 1rem;
   margin-bottom: 4rem;
   view-transition-name: site-header;
 }
 
-.brand { display: flex; align-items: center; gap: .65rem; color: var(--fg); font-weight: 600; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: .6rem; min-height: 32px; color: var(--fg); font-weight: 600; letter-spacing: -.01em; }
 .brand img { border-radius: 50%; view-transition-name: portrait; } /* morphs from the homepage portrait */
 
-.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .9rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .9rem; }
 .site-header nav a { position: relative; color: var(--muted); }
 .site-header nav a:hover,
 .site-header nav a[aria-current] { color: var(--fg); }
@@ -85,6 +88,37 @@ p, li { text-wrap: pretty; }
   bottom: -4px;
   height: 1px;
   background: var(--fg);
+}
+
+/* A small disc: hollow = light, filled = dark, half = sepia */
+.theme-toggle {
+  align-self: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 -5px;
+  padding: 5px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: light-dark(transparent, currentColor);
+}
+[data-theme="sepia"] .theme-toggle::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); border-radius: 50%; }
+
+@media (max-width: 34rem) {
+  .site-header { position: relative; }
+  .site-header nav { column-gap: .75rem; }
+  .theme-toggle { position: absolute; top: 4px; right: 0; }
 }
 
 .site-footer {

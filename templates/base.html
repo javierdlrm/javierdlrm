@@ -10,6 +10,14 @@
   <link rel="canonical" href="{{ site.base_url }}{{ url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/index.xml">
   <link rel="icon" href="{{ site.avatar }}">
+  <script>
+    // Theme: applied before first paint. Follows the system until the visitor picks one.
+    const themes = ['light', 'dark', 'sepia'];
+    const savedTheme = () => { try { const t = localStorage.getItem('theme'); return themes.includes(t) ? t : null; } catch { return null; } };
+    const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; };
+    applyTheme(savedTheme());
+    addEventListener('pageshow', () => applyTheme(savedTheme()));  // back/forward cache
+  </script>
   <link rel="stylesheet" href="{{ asset('/css/style.css') }}">
   {% block head %}{% endblock %}
 </head>
@@ -23,7 +31,26 @@
       {% for item in site.menu %}
       <a href="{{ item.url }}"{% if url.startswith(item.url) %} aria-current="page"{% endif %}>{{ item.name }}</a>
       {% endfor %}
+      <button class="theme-toggle" type="button" hidden></button>
     </nav>
+    <script>
+      (() => {
+        const button = document.querySelector('.theme-toggle');
+        const current = () => document.documentElement.dataset.theme
+          || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = () => themes[(themes.indexOf(current()) + 1) % themes.length];
+        const label = () => { button.title = `Switch to ${next()} theme`; button.setAttribute('aria-label', button.title); };
+        button.addEventListener('click', () => {
+          const theme = next();
+          applyTheme(theme);
+          try { localStorage.setItem('theme', theme); } catch {}
+          label();
+        });
+        addEventListener('pageshow', label);
+        label();
+        button.hidden = false;
+      })();
+    </script>
   </header>
 
   <main>
