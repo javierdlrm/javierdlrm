@@ -68,9 +68,11 @@ a[href^="http"]::after, a.download::after, a[href$=".pdf"]::after {
   font-style: normal;
   font-weight: 400;
 }
-/* No icon on links inside running text. In page content only label lines keep it:
+/* No icon in the footer or on links inside running text. In page content only label lines keep it:
    "**Event:** [link] | ..." and "[link] | **Date:** ..." */
+.site-footer a,
 .prose a:not(p > strong:first-child + a, p > a:first-child:has(+ strong:last-child)) { padding-right: 0; }
+.site-footer a::after,
 .prose a:not(p > strong:first-child + a, p > a:first-child:has(+ strong:last-child))::after { content: none; }
 
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
