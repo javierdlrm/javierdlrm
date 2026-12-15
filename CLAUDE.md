@@ -105,6 +105,8 @@ All content uses **YAML** front matter (`---`). TOML (`+++`) is rejected. **File
 
 ### Research (`content/research/`)
 
+Profile links under the section title (ORCID, Google Scholar) come from `links:` in `_index.md`, a list of `{ name, url }`. Any section's `_index.md` can use it.
+
 ```yaml
 ---
 title: The Hopsworks Feature Store for Machine Learning

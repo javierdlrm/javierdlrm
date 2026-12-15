@@ -5,6 +5,12 @@
 {% block main %}
 <header class="page-header">
   <h1>{{ section.title }}</h1>
+  {% if section.links %}
+  <p class="meta">
+    {% for link in section.links %}{% if not loop.first %}<span class="sep">·</span>{% endif %}<a href="{{ link.url }}" rel="me">{{ link.name }}</a>{% endfor %}
+
+  </p>
+  {% endif %}
   {% if section.content %}<div class="prose lead">{{ section.content }}</div>{% endif %}
 </header>
 {% if section.pages or not section.content %}{{ page_list(section.pages) }}{% endif %}
