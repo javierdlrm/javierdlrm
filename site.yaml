@@ -11,6 +11,7 @@ home_recent: 5      # number of latest entries listed on the homepage
 
 menu:
   - { name: Research, url: /research/ }
+  - { name: Projects, url: /projects/ }
   - { name: Writings, url: /writings/ }
   - { name: Readings, url: /readings/ }
   - { name: Activities, url: /activities/ }

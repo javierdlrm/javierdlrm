@@ -24,6 +24,7 @@
   {% if page.date and page.date > now %}<span class="badge">Upcoming</span>{% endif %}
   {% for c in page.categories %}<span class="sep">·</span><a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
   {% if page.download_link %}<span class="sep">·</span><a href="{{ page.download_link }}">Download</a>{% endif %}
+  {% if page.repo_link %}<span class="sep">·</span><a href="{{ page.repo_link }}">Code</a>{% endif %}
   {% if page.goodreads_link %}<span class="sep">·</span><a href="{{ page.goodreads_link }}">Goodreads</a>{% endif %}
 </p>
 {% endmacro %}

@@ -70,7 +70,7 @@ Keep the output lean. Resize images before committing them (the avatar is 320 px
 | `content/tags/_index.md`, `content/categories/_index.md` | | title/intro for the taxonomy page |
 
 - URL segments use `urlize()`. It is **Hugo-compatible** (lowercase, whitespace → `-`, keeps `+ . ~ _ -`) because the site used to be Hugo. Don't change it: that would break existing links. Front matter `slug:` overrides the last segment.
-- A section `_index.md` with `draft: true` hides the whole section listing (`projects/` currently).
+- A section `_index.md` with `draft: true` hides the whole section listing.
 - Visibility: a page is skipped if `draft: true`, or if its `publishDate` (falling back to `date`) is in the future. `serve` shows both. A scheduled post only appears at the next build after its date, because nothing rebuilds automatically.
 - Lists are sorted by `date`, newest first. A page whose `date` is in the future gets an "Upcoming" badge (used for talks announced in advance).
 - Summary: the `description` front matter, else the content before `<!--more-->`, else the first `summary_words` words.
@@ -139,6 +139,21 @@ draft: false
 
 # Abstract
 ...
+```
+
+### Projects (`content/projects/`)
+
+Filenames have no date prefix (`garmin-companion.md`).
+
+```yaml
+---
+title: Model Monitoring Framework
+date: 2020-03-10 00:00:00          # when the project started: used for sorting and display
+repo_link: https://github.com/javierdlrm/model-monitoring   # shows a "Code" link in the page meta
+description: One-liner shown in the project list
+tags: [model-monitoring, spark]
+draft: false
+---
 ```
 
 ### Writings / blog (`content/writings/`)
