@@ -63,20 +63,17 @@ p, li { text-wrap: pretty; }
 
 /* ------------------------------------------------------------------ header / footer */
 
+/* Name and theme button on the first row, menu below: same on every page and width */
 .site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem 1rem;
+  position: relative;
   margin-bottom: 4rem;
   view-transition-name: site-header;
 }
 
-.brand { display: flex; align-items: center; gap: .6rem; min-height: 32px; color: var(--fg); font-weight: 600; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: .6rem; width: fit-content; min-height: 32px; color: var(--fg); font-weight: 600; letter-spacing: -.01em; }
 .brand img { border-radius: 50%; view-transition-name: portrait; } /* morphs from the homepage portrait */
 
-.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .9rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .75rem; font-size: .9rem; }
 .site-header nav a { position: relative; color: var(--muted); }
 .site-header nav a:hover,
 .site-header nav a[aria-current] { color: var(--fg); }
@@ -92,10 +89,11 @@ p, li { text-wrap: pretty; }
 
 /* A small disc: hollow = light, filled = dark, half = sepia */
 .theme-toggle {
-  align-self: center;
+  position: absolute;
+  top: 4px;
+  right: -5px;
   width: 24px;
   height: 24px;
-  margin: 0 -5px;
   padding: 5px;
   border: 0;
   background: none;
@@ -114,12 +112,6 @@ p, li { text-wrap: pretty; }
 [data-theme="sepia"] .theme-toggle::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .theme-toggle:hover { color: var(--accent); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); border-radius: 50%; }
-
-@media (max-width: 34rem) {
-  .site-header { position: relative; }
-  .site-header nav { column-gap: .75rem; }
-  .theme-toggle { position: absolute; top: 4px; right: 0; }
-}
 
 .site-footer {
   display: flex;
