@@ -214,6 +214,7 @@ a.kicker:hover { color: var(--accent); }
 }
 .tags a:hover { color: var(--accent); border-color: var(--accent); }
 .tags.cloud { margin-top: 0; }
+.tags.cloud + .tags.cloud { margin-top: .9rem; } /* one row per initial letter */
 .count { margin-left: .25rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------------------ prose (rendered markdown) */

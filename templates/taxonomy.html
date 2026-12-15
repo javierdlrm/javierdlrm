@@ -7,6 +7,11 @@
 </header>
 <ul class="tags cloud">
   {% for term in taxonomy.terms %}
+  {# tags: start a new row at each initial letter #}
+  {% if taxonomy.name == "tags" and loop.changed(term.name[0] | lower) and not loop.first %}
+</ul>
+<ul class="tags cloud">
+  {% endif %}
   <li><a href="{{ term.url }}">{{ term.name }} <span class="count">{{ term.pages | length }}</span></a></li>
   {% endfor %}
 </ul>
