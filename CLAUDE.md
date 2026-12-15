@@ -97,6 +97,7 @@ Filters: `datefmt` (`"long"` → "June 9, 2024", `"short"` → "Jun 2024", or an
 
 - All styling is in `static/css/style.css`. Design tokens are CSS custom properties at the top. Three themes: light, dark, sepia. The site follows `prefers-color-scheme` until the visitor uses the header button, which sets `data-theme` on `<html>` and saves it in `localStorage`. Light and dark values sit together in `light-dark()`; sepia overrides the same tokens. Use tokens, never hard-coded colours, so every theme works.
 - Classes in use: `.site-header`, `.theme-toggle`, `.site-footer`, `.page-header`, `.kicker`, `.label`, `.meta`, `.badge`, `.entries` (list rows), `.cover` (book thumbnail in a list row), `.tags`, `.prose` (wraps rendered Markdown).
+- Link icons are pure CSS: links starting with `http` get ↗; `.download` links (from `download_link`) and links to `.pdf` files get ↓. Write links to our own pages as `/path/`, not with the full domain, so they don't get ↗.
 - Keep it dependency-free: no CSS frameworks or JS libraries unless the user asks. A system font stack is used. If you add web fonts, self-host them in `static/fonts/`.
 
 ## Front matter by section

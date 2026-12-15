@@ -54,6 +54,21 @@ a { color: var(--fg); text-decoration: none; transition: color .15s ease; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
+/* Link icons: ↗ external, ↓ download. Absolutely positioned in the link's padding, so the
+   icon is not underlined and never wraps onto a line of its own. \FE0E = text, not emoji. */
+a[href^="http"], a.download, a[href$=".pdf"] { --icon: "\2197\FE0E"; padding-right: .72em; }
+a.download, a[href$=".pdf"] { --icon: "\2193\FE0E"; --icon-size: 1.05em; }
+a[href^="http"]::after, a.download::after, a[href$=".pdf"]::after {
+  content: var(--icon);
+  content: var(--icon) / "";  /* not read out by screen readers */
+  position: absolute;
+  margin-left: .12em;
+  color: var(--muted);
+  font-size: var(--icon-size, .85em);
+  font-style: normal;
+  font-weight: 400;
+}
+
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
 img { max-width: 100%; height: auto; }
